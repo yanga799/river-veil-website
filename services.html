@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <img src="images/NEW PRINT LOGO- white.png" alt="Logo" class="logo">
+    <nav>
+      <div>RIVER VEILS</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+<h1 style="text-align:center;">Our Services</h1>
+<div id="service-list" style="display:flex;justify-content:center;gap:2rem;margin:2rem 0;flex-wrap:wrap;">
+  <button class="service-btn" onclick="showGallery('carpentry')">Carpentry</button>
+  <button class="service-btn" onclick="showGallery('upholstery')">Upholstery</button>
+  <button class="service-btn" onclick="showGallery('events')">Before & After</button>
+</div>
+<div id="service-gallery" style="max-width:1000px;margin:2rem auto;display:block;"></div>
+<script>
+function createBeforeAfterSlider(beforeSrc, afterSrc, beforeAlt, afterAlt) {
+  return `
+    <div style='position:relative;width:100%;max-width:400px;margin:2rem auto;'>
+      <img src='${beforeSrc}' alt='${beforeAlt}' style='width:100%;border-radius:12px;filter:saturate(1.5) contrast(1.2);'>
+      <div style='position:absolute;top:0;left:0;width:50%;overflow:hidden;height:100%;'>
+        <img src='${afterSrc}' alt='${afterAlt}' style='width:100%;border-radius:12px;filter:saturate(1.5) contrast(1.2);'>
+      </div>
+      <input type='range' min='0' max='100' value='50' style='width:100%;position:absolute;bottom:-30px;left:0;' oninput='this.previousElementSibling.style.width=this.value+"%";'>
+    </div>
+    <p style='margin-top:2rem;text-align:center;'>Drag to see before & after</p>
+  `;
+}
+
+function showGallery(service) {
+  const gallery = document.getElementById('service-gallery');
+  let images = [];
+  let heading = '';
+  if(service === 'carpentry') {
+    heading = '';
+    images = [
+      {src: 'images/IMG-20251008-WA0035.jpg', name: 'Office shelves'},
+      {src: 'images/IMG-20250819-WA0003.jpg', name: 'Wardropes'},
+      {src: 'images/IMG-20251008-WA0027.jpg', name: 'Bedroom decor'},
+      {src: 'images/IMG-20250819-WA0006.jpg', name: 'Wooden Headboards'}
+    ];
+    gallery.innerHTML = `<h2 style='text-align:center; margin-bottom:1.5rem;'>${heading}</h2>` +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;">' +
+      images.map(img => `<div style=\"text-align:center;\"><img src=\"${img.src}\" class=\"service-gallery-img\" style=\"width:100%;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.10);\"><div style=\"margin-top:0.5rem;font-weight:500;color:#222;background:#fff;border-radius:6px;padding:0.5rem;box-shadow:0 1px 4px rgba(0,0,0,0.05);\">${img.name}</div></div>`).join('') +
+      '</div>';
+  } else if(service === 'upholstery') {
+    heading = '';
+    images = [
+      {src: 'images/IMG-20250818-WA0058.jpg', name: 'Sofa Upholstery'},
+      {src: 'images/IMG-20250819-WA0021.jpg', name: 'Button Tufted Headboard'},
+      {src: 'images/IMG-20250819-WA0015.jpg', name: 'Sofa L-Shape Couch'},
+      {src: 'images/IMG-20250819-WA0018.jpg', name: 'Floor Coushions'}
+    ];
+    gallery.innerHTML = `<h2 style='text-align:center; margin-bottom:1.5rem;'>${heading}</h2>` +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;">' +
+      images.map(img => `<div style=\"text-align:center;\"><img src=\"${img.src}\" class=\"service-gallery-img\" style=\"width:100%;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.10);\"><div style=\"margin-top:0.5rem;font-weight:500;color:#222;background:#fff;border-radius:6px;padding:0.5rem;box-shadow:0 1px 4px rgba(0,0,0,0.05);\">${img.name}</div></div>`).join('') +
+      '</div>';
+  } else if(service === 'events') {
+    gallery.innerHTML =
+      `<h2 style='text-align:center;'>Acoustic Panel - Before & After</h2>` +
+      `<div style='display:flex;justify-content:center;gap:2rem;align-items:flex-start;margin-bottom:2rem;'>
+        <div style='text-align:center;'>
+          <img src='images/IMG-20251008-WA0024.jpg' alt='Before Event Branding' style='width:100%;max-width:250px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.10);'>
+          <div style='margin-top:0.5rem;'>Before</div>
+        </div>
+        <div style='text-align:center;'>
+          <img src='images/IMG-20251008-WA0025.jpg' alt='After Event Branding' style='width:100%;max-width:250px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.10);'>
+          <div style='margin-top:0.5rem;'>After</div>
+        </div>
+      </div>` +
+      `<h2 style='text-align:center;'>Bedroom Wardrobes - Before & After</h2>` +
+      `<div style='display:flex;justify-content:center;gap:2rem;align-items:flex-start;margin-bottom:2rem;'>
+        <div style='text-align:center;'>
+          <img src='images/IMG-20251008-WA0029.jpg' alt='Before Rental Setup' style='width:100%;max-width:250px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.10);'>
+          <div style='margin-top:0.5rem;'>Before</div>
+        </div>
+        <div style='text-align:center;'>
+          <img src='images/IMG-20251008-WA0032.jpg' alt='After Rental Setup' style='width:100%;max-width:250px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.10);'>
+          <div style='margin-top:0.5rem;'>After</div>
+        </div>
+      </div>` +
+      `<h2 style='text-align:center;'>Acoustic Panel - Before & After</h2>` +
+      `<div style='display:flex;justify-content:center;gap:2rem;align-items:flex-start;margin-bottom:2rem;'>
+        <div style='text-align:center;'>
+          <img src='images/IMG-20251008-WA0031.jpg' alt='Before Table Decor' style='width:100%;max-width:250px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.10);'>
+          <div style='margin-top:0.5rem;'>Before</div>
+        </div>
+        <div style='text-align:center;'>
+          <img src='images/IMG-20251008-WA0033.jpg' alt='After Table Decor' style='width:100%;max-width:250px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.10);'>
+          <div style='margin-top:0.5rem;'>After</div>
+        </div>
+      </div>` +
+      `<h2 style='text-align:center;'>Upholstery - Before & After</h2>` +
+      `<div style='display:flex;justify-content:center;gap:2rem;align-items:flex-start;margin-bottom:2rem;'>
+        <div style='text-align:center;'>
+          <img src='images/IMG-20250818-WA0064.jpg' alt='Before Stage Setup' style='width:100%;max-width:250px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.10);'>
+          <div style='margin-top:0.5rem;'>Before</div>
+        </div>
+        <div style='text-align:center;'>
+          <img src='images/IMG-20250818-WA0062.jpg' alt='After Stage Setup' style='width:100%;max-width:250px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.10);'>
+          <div style='margin-top:0.5rem;'>After</div>
+        </div>
+      </div>`;
+  }
+  gallery.style.display = 'block';
+}
+// Show Carpentry gallery by default on page load
+window.onload = function() {
+  showGallery('carpentry');
+};
+</script>
+<section class="about-hero" style="color: #070707; padding: 1rem 2rem 2rem 2rem; text-align: center; border-radius: 18px;
+   box-shadow: 0 4px 24px rgba(0,0,0,0.10); margin: 2rem auto; max-width: 800px;">
+  <p > <h1>Our vision at large</h1>To build a leading company that will surmount adversities, thread a sustainable 
+wealth that will grow throughout generations, with job creation at the heart of our intentions.</p>
+</Section>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2025 RIVER VEILS. All rights reserved.</p>
+      <p>Contact: hloni.skn@gmail.com</p>
+    </div>
+  </footer>
+</body>
+</html>

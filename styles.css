@@ -1,0 +1,209 @@
+.btn {
+  transition: #63631cb8 0.2s, transform 0.2s;
+}
+.btn:hover {
+  background: #63631cb8 !important;
+  transform: scale(1.07);
+}
+.service-btn {
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  border: none;
+  background: #1e222d;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.service-btn:hover {
+  background: #63631cb8;
+  transform: scale(1.07);
+}
+/* ===================== Contact Page Styles ===================== */
+.contact{
+  min-height: 80vh;
+  padding: 3rem 2rem;
+  color: #292626;
+  display: flex;
+  flex-direction: column;
+  align-items:right;
+  justify-content: center;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+}
+/* ===================== About Page Styles ===================== */
+.about{
+  background: #f4f6fb;
+  color: #141212;
+  font-family: 'Cinzel', serif;
+    text-align: center;
+    padding: 6rem 2rem 4rem 2rem;
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    margin: 2rem auto;
+    max-width: 1200px;
+}
+header h1 {
+  flex: 1;
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin: 0;
+}
+footer {
+  background: #1e222d;
+  color: #fff;
+  text-align: center;
+  padding: 2rem 1rem 1rem 1rem;
+  margin-top: 3rem;
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+}
+
+.footer-content p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+  /* Professional base styles for business website */
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background: rgba(30, 34, 45, 0.95);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 3rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border-radius: 0 0 18px 18px;
+    position: relative;
+  }
+
+  .logo {
+    height: 50px;
+    width: auto;
+    border-radius: 0px;
+    box-shadow: 0px 10px 30px rgba(230, 227, 227, 0.742);
+  }
+
+  .header-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0.5rem 0 0 0;
+    padding: 0;
+  }
+
+  .nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover {
+    color: #222;
+  }
+
+  .hero {
+    background: url('../images/IMG-20250819-WA0017.jpg') center center / cover no-repeat;
+    color: #fff;
+    text-align: center;
+    padding: 6rem 2rem 4rem 2rem;
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    margin: 2rem auto;
+    max-width: 1200px;
+  }
+
+  .hero .btn {
+    background: #222;
+    color: #fff;
+    padding: 0.75rem 2rem;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: background 0.2s;
+  }
+  .hero .btn:hover {
+    background: #222;
+  }
+
+  .services {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+
+  
+  .service {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    padding: 1.5rem;
+    flex: 1 1 300px;
+    min-width: 280px;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .service img {
+    width: 100%;
+    max-width: 220px;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .service-gallery-img {
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-gallery-img:hover {
+    transform: scale(2.05);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+  }
+
+  @media (max-width: 900px) {
+    .services {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    header {
+      flex-direction: column;
+      padding: 1rem 1.5rem;
+      border-radius: 0 0 12px 12px;
+    }
+    .hero {
+      padding: 4rem 1rem 2rem 1rem;
+      border-radius: 12px;
+    }
+  }
